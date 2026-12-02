@@ -1,20 +1,21 @@
 class Solution {
     public int longestCommonSubsequence(String text1, String text2) {
-        int[][] dp = new int[text1.length()][text2.length()];
-        for(int[] arr : dp) Arrays.fill(arr, -1);
-        return helper(text1, text2, 0, 0, dp);
-    }
+        int[][] dp = new int[text1.length() + 1][text2.length() + 1];
 
-    public int helper(String a, String b, int i, int j, int[][] dp){
-        if(i >= a.length() || j >= b.length()) return 0;
-
-
-        if(dp[i][j] != -1) return dp[i][j];
-
-        if(a.charAt(i) == b.charAt(j)){
-            return dp[i][j] = 1 + helper(a, b, i + 1, j + 1, dp);
+        for(int i = 1; i <= text1.length(); i++){
+            for(int j = 1; j <= text2.length(); j++){
+                if(text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                }
+                else{
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
         }
+        for(int[] arr : dp){
+            System.out.println(Arrays.toString(arr));
+        }
+        return dp[text1.length()][text2.length()];
 
-        return dp[i][j] = Math.max(helper(a, b, i + 1, j, dp), helper(a, b, i, j + 1, dp));
     }
 }
