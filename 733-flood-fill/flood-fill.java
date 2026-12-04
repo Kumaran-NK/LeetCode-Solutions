@@ -1,19 +1,31 @@
 class Solution {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         if(image[sr][sc] == color) return image;
-        dfs(image, sr, sc, color, image[sr][sc]);
+        bfs(image, sr, sc, color, image[sr][sc]);
         return image;
     }
 
-    public void dfs(int[][] image, int i, int j, int color, int original){
-        if(i < 0 || j < 0 || i >= image.length || j >= image[0].length) return;
-        if(image[i][j] != original || image[i][j] == color) return;
-
+    public void bfs(int[][] image, int i, int j, int color, int original){
+        Queue<int[]> queue = new LinkedList<>();
+        queue.offer(new int[]{i, j});
         image[i][j] = color;
+        
+        int[][] dirs = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
 
-        dfs(image, i + 1, j , color, original);
-        dfs(image, i, j + 1, color, original);
-        dfs(image, i - 1, j, color, original);
-        dfs(image, i, j - 1, color, original);
+        while(!queue.isEmpty()){
+            int[] arr = queue.poll();
+            int r = arr[0];
+            int c = arr[1];
+
+            for(int[] dir : dirs){
+                int nr = r +  dir[0];
+                int nc = c + dir[1];
+
+                if(nr >= 0 && nc >= 0 && nr < image.length && nc < image[0].length && image[nr][nc] == original){
+                    queue.offer(new int[]{nr, nc});
+                    image[nr][nc] = color;
+                }
+            }
+        }
     }
 }
