@@ -1,9 +1,11 @@
 class Solution {
     public int minPartitions(String n) {
-        int max = 0;
-        for(char c : n.toCharArray()){
-            max = Math.max(c - '0', max);
+        int ans = 0;
+        for(int i = 0 ; i < n.length() ; i++){
+            int digit = n.charAt(i) - '0';
+            if(digit == 9) return 9;
+            ans = Math.max(ans,digit);
         }
-        return max;
+        return ans; 
     }
 }
