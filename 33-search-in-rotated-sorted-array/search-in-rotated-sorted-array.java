@@ -7,11 +7,11 @@ class Solution {
 
             if(nums[mid] == target) return mid;
 
-            // if(nums[mid] == nums[left] && nums[mid] == nums[right]){
-            //     left++;
-            //     right--;
-            //     continue;
-            // }
+            if(nums[mid] == nums[left] && nums[mid] == nums[right]){
+                left++;
+                right--;
+                continue;
+            }
 
             if(nums[left] <= nums[mid]){
                 if(nums[left] <= target && nums[mid] > target){
