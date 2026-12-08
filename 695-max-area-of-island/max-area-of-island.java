@@ -4,27 +4,38 @@ class Solution {
         for(int i = 0; i < grid.length; i++){
             for(int j = 0; j < grid[0].length; j++){
                 if(grid[i][j] == 1){
-                    int val = dfs(grid, i, j);
+                    int val = bfs(grid, i, j);
                     max = Math.max(max, val);
                 }
             }
         }
         return max;
     }
-    public int dfs(int[][] grid, int i, int j){
-        if(i < 0 || j < 0 || i >= grid.length || j >= grid[0].length){
-            return 0;
-        }
-        if(grid[i][j] == 0) return 0;
+    public int bfs(int[][] grid, int i, int j){
         
+        Queue<int[]> queue = new LinkedList<>();
+        queue.offer(new int[]{i, j});
         grid[i][j] = 0;
-        
+        int[][] dirs = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
 
-        int left =  dfs(grid, i, j - 1);
-        int right =  dfs(grid, i, j + 1);
-        int up = dfs(grid, i - 1, j);
-        int down = dfs(grid, i + 1, j);
+        int count = 1;
+        while(!queue.isEmpty()){
+            int[] arr = queue.poll();
+            int r = arr[0];
+            int c = arr[1];
 
-        return 1 + left + right + up + down;
+            for(int[] dir : dirs){
+                int nr = r + dir[0];
+                int nc = c + dir[1];
+
+                if(nr >= 0 && nc >= 0 && nr < grid.length && nc < grid[0].length && grid[nr][nc] == 1){
+                    count++;
+                    queue.offer(new int[]{nr, nc});
+                    grid[nr][nc] = 0; 
+                }
+            }
+      
+        }
+          return count;
     }
 }
